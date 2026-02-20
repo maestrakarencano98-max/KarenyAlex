@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Amor de mi Vida ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Georgia', serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Pantalla inicial */
+#inicio {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+#inicio button {
+  margin-top:20px;
+  padding:15px 35px;
+  font-size:18px;
+  background: gold;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  animation: latido 1.5s infinite;
+}
+
+/* Sección sorpresa */
+#sorpresa {
+  display:none;
+  padding:40px;
+  background: linear-gradient(-45deg, #3d0f2e, #1a1a1a, #5e1742, #2b0c1f);
+  background-size: 400% 400%;
+  animation: fondoMovimiento 15s ease infinite;
+  min-height:100vh;
+}
+
+h1 {
+  color: gold;
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+#texto {
+  font-size:20px;
+  line-height:1.9;
+  max-width:750px;
+  margin:auto;
+  white-space:pre-line;
+}
+
+/* Galería */
+.galeria {
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.galeria img {
+  width:200px;
+  border-radius:20px;
+  box-shadow:0 0 15px gold;
+}
+
+/* Corazones */
+.corazon {
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d6d;
+  animation:flotar 7s linear infinite;
+}
+
+@keyframes flotar {
+  0% {transform:translateY(0); opacity:1;}
+  100% {transform:translateY(-110vh); opacity:0;}
+}
+
+@keyframes latido {
+  0% {transform:scale(1);}
+  50% {transform:scale(1.1);}
+  100% {transform:scale(1);}
+}
+
+@keyframes fondoMovimiento {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+  <h2>Hay algo que quiero decirte… ❤️</h2>
+  <button onclick="abrir()">Ábrelo</button>
+</div>
+
+<div id="sorpresa">
+  <h1>Amor de mi Vida 💖</h1>
+
+  <div id="texto"></div>
+
+  <div class="galeria">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+  </div>
+
+  <div style="margin-top:40px;">
+    <iframe style="border-radius:12px" 
+    src="https://open.spotify.com/embed/track/3Z8FwOEN59mRMxDCtb8N0A" 
+    width="300" height="80" frameBorder="0" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  </div>
+</div>
+
+<script>
+
+function abrir(){
+  document.getElementById("inicio").style.display="none";
+  document.getElementById("sorpresa").style.display="block";
+  escribirTexto();
+}
+
+/* Texto romántico tipo película */
+const mensaje = `
+Desde que llegaste a mi vida,
+todo cambió completamente.
+
+No sabía que podía amar así…
+tan profundo, tan sincero, tan real.
+
+Eres mi calma cuando todo se vuelve caos.
+Eres mi abrazo favorito.
+Eres mi pensamiento constante.
+Eres mi lugar seguro.
+
+Contigo quiero envejecer.
+Contigo quiero cumplir sueños.
+Contigo quiero escribir nuestra historia.
+
+Si volviera a nacer,
+te volvería a elegir.
+
+Porque no eres solo mi amor…
+eres el amor de mi vida.
+
+Te amo hoy,
+mañana,
+y siempre. ❤️
+`;
+
+let i = 0;
+
+function escribirTexto(){
+  const contenedor = document.getElementById("texto");
+  const velocidad = 40;
+
+  function escribir(){
+    if(i < mensaje.length){
+      contenedor.innerHTML += mensaje.charAt(i);
+      i++;
+      setTimeout(escribir, velocidad);
+    }
+  }
+  escribir();
+}
+
+/* Corazones flotando */
+setInterval(() => {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.innerHTML = "❤️";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(corazon);
+
+  setTimeout(() => {
+    corazon.remove();
+  }, 7000);
+}, 500);
+
+</script>
+
+</body>
+</html>
